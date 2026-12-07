@@ -1,5 +1,5 @@
 // Replace this with the public Railway service URL after deploying the bot backend.
-const API_BASE = "https://YOUR-RAILWAY-APP.up.railway.app";
+const API_BASE = "https://princess-bot-production.up.railway.app";
 const $ = (id) => document.getElementById(id);
 
 let countdownInterval = null;
