@@ -16,26 +16,20 @@ function setServerState(online, text) {
 }
 
 async function refreshStatus() {
-  if (API_BASE.includes("YOUR-RENDER-BACKEND")) {
-    setServerState(false, "Add Render URL");
-    $("serverDescription").textContent = "Set the Princess Bot Render service URL in app.js to show live status.";
-    $("sessionStatus").textContent = "Not connected";
-    $("connectedCount").textContent = "—";
-    return;
-  }
   try {
     const response = await fetch(`${API_BASE}/api/status`, { cache: "no-store" });
-    if (!response.ok) throw new Error("Status request failed");
+    if (!response.ok) throw new Error(`Status request returned HTTP ${response.status}`);
     const data = await response.json();
     const online = Boolean(data.online);
     setServerState(online, online ? "Server online" : "Server offline");
     $("sessionStatus").textContent = data.whatsappConnected ? "Linked" : "Not linked";
     $("connectedCount").textContent = Number(data.connectedUsers ?? (data.whatsappConnected ? 1 : 0));
     $("botName").textContent = data.botName || "Princess Bot";
-  } catch {
+  } catch (error) {
     setServerState(false, "Server unavailable");
     $("sessionStatus").textContent = "Unavailable";
     $("connectedCount").textContent = "—";
+    $("serverDescription").textContent = error?.message || "Could not reach the Render API.";
   }
 }
 
@@ -73,11 +67,6 @@ $("pairForm").addEventListener("submit", async (event) => {
   $("successPanel").classList.add("hidden");
   $("resultBox").classList.add("hidden");
 
-  if (API_BASE.includes("YOUR-RENDER-BACKEND")) {
-    showMessage("Render backend URL is not configured yet. Finish connecting the bot service, then update this site.");
-    return;
-  }
-
   const number = $("phone").value.replace(/\D/g, "");
   if (number.length < 8 || number.length > 15) {
     showMessage("Enter a valid phone number with country code (8–15 digits).");
@@ -88,14 +77,20 @@ $("pairForm").addEventListener("submit", async (event) => {
   button.disabled = true;
   button.querySelector("span").textContent = "Requesting secure code…";
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+
   try {
     const response = await fetch(`${API_BASE}/api/pair`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ number })
+      body: JSON.stringify({ number }),
+      signal: controller.signal
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.code) throw new Error(data.error || data.message || "Could not get a pairing code. Check the Render bot logs and try again.");
+    if (!response.ok || !data.code) {
+      throw new Error(data.error || data.message || `Pairing API returned HTTP ${response.status}.`);
+    }
     $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
     $("resultLabel").textContent = "YOUR REAL WHATSAPP PAIRING CODE";
     $("codeStatus").textContent = "READY";
@@ -105,8 +100,15 @@ $("pairForm").addEventListener("submit", async (event) => {
     showMessage(data.message || "Code generated. Now enter it in WhatsApp Linked Devices.", "success");
     refreshStatus();
   } catch (error) {
-    showMessage(error.message || "Pairing request failed. Please try again.");
+    if (error.name === "AbortError") {
+      showMessage("The server took too long to respond. Please check the Render bot logs and try again.");
+    } else if (error instanceof TypeError && /fetch/i.test(error.message)) {
+      showMessage("The website could not reach the pairing API. The connection was blocked or interrupted; please retry in a moment.");
+    } else {
+      showMessage(error.message || "Pairing request failed. Please try again.");
+    }
   } finally {
+    clearTimeout(timeout);
     button.disabled = false;
     button.querySelector("span").textContent = "Get pairing code";
   }
