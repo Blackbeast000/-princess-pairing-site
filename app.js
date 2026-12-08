@@ -1,5 +1,5 @@
-// Replace this with the public Railway service URL after deploying the bot backend.
-const API_BASE = "https://princess-bot-production.up.railway.app";
+// Render Blueprint service URL for the Princess Bot pairing API.
+const API_BASE = "https://princess-bot-api.onrender.com";
 const $ = (id) => document.getElementById(id);
 
 let countdownInterval = null;
@@ -12,13 +12,13 @@ function setServerState(online, text) {
   $("bigStatusDot").style.color = online ? "#62e99a" : "#ff6b75";
   $("serverLabel").textContent = text;
   $("serverStatus").textContent = online ? "Online" : "Offline";
-  $("serverDescription").textContent = online ? "Railway service is responding right now." : "The pairing service could not be reached.";
+  $("serverDescription").textContent = online ? "Render service is responding right now." : "The Render pairing service could not be reached.";
 }
 
 async function refreshStatus() {
-  if (API_BASE.includes("YOUR-RAILWAY-APP")) {
-    setServerState(false, "Add Railway URL");
-    $("serverDescription").textContent = "Paste your Railway public domain into app.js to show real live status.";
+  if (API_BASE.includes("YOUR-RENDER-BACKEND")) {
+    setServerState(false, "Add Render URL");
+    $("serverDescription").textContent = "Set the Princess Bot Render service URL in app.js to show live status.";
     $("sessionStatus").textContent = "Not connected";
     $("connectedCount").textContent = "—";
     return;
@@ -73,8 +73,8 @@ $("pairForm").addEventListener("submit", async (event) => {
   $("successPanel").classList.add("hidden");
   $("resultBox").classList.add("hidden");
 
-  if (API_BASE.includes("YOUR-RAILWAY-APP")) {
-    showMessage("Website setup is nearly ready. Add your Railway public URL to app.js first, then upload the site again.");
+  if (API_BASE.includes("YOUR-RENDER-BACKEND")) {
+    showMessage("Render backend URL is not configured yet. Finish connecting the bot service, then update this site.");
     return;
   }
 
@@ -95,7 +95,7 @@ $("pairForm").addEventListener("submit", async (event) => {
       body: JSON.stringify({ number })
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.code) throw new Error(data.message || "Could not get a pairing code. Check the Railway bot logs and try again.");
+    if (!response.ok || !data.code) throw new Error(data.error || data.message || "Could not get a pairing code. Check the Render bot logs and try again.");
     $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
     $("resultLabel").textContent = "YOUR REAL WHATSAPP PAIRING CODE";
     $("codeStatus").textContent = "READY";
