@@ -3,7 +3,7 @@ const API_BASE = "https://princess-bot-api-ld2f.onrender.com";
 const $ = (id) => document.getElementById(id);
 
 let countdownInterval = null;
-let remaining = 90;
+let remaining = 30;
 
 function setServerState(online, text) {
   $("serverDot").style.background = online ? "#62e99a" : "#ff6b75";
@@ -44,16 +44,16 @@ function showMessage(text, type = "error") {
 
 function startCountdown() {
   clearInterval(countdownInterval);
-  remaining = 90;
+  remaining = 30;
   const render = () => {
     const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
     const secs = String(remaining % 60).padStart(2, "0");
     $("countdown").textContent = `${mins}:${secs}`;
-    $("countdownBar").style.width = `${Math.max(0, remaining / 90 * 100)}%`;
+    $("countdownBar").style.width = `${Math.max(0, remaining / 30 * 100)}%`;
     if (remaining <= 0) {
       clearInterval(countdownInterval);
-      $("codeStatus").textContent = "TIME CHECK";
-      $("countdownNote").textContent = "Timer ended. If WhatsApp did not accept the code, request a fresh one.";
+      $("codeStatus").textContent = "EXPIRED";
+      $("countdownNote").textContent = "This code expired. You can request a fresh code for this same number now.";\n      $("pairCode").textContent = "•••• ••••";\n      $("copyBtn").disabled = true;\n      showMessage("Pairing code expired after 30 seconds. Request a new code for the same number.");
     }
     remaining--;
   };
@@ -91,7 +91,7 @@ $("pairForm").addEventListener("submit", async (event) => {
     if (!response.ok || !data.code) {
       throw new Error(data.error || data.message || `Pairing API returned HTTP ${response.status}.`);
     }
-    $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
+    $("copyBtn").disabled = false;\n    $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
     $("resultLabel").textContent = "YOUR REAL WHATSAPP PAIRING CODE";
     $("codeStatus").textContent = "READY";
     $("resultBox").classList.remove("hidden");
