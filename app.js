@@ -1,5 +1,5 @@
 // Render Blueprint service URL for the Princess Bot pairing API.
-const API_BASE = "https://princess-bot-api.onrender.com";
+const API_BASE = "https://princess-bot-api-ld2f.onrender.com";
 const $ = (id) => document.getElementById(id);
 
 let countdownInterval = null;
