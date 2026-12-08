@@ -53,7 +53,10 @@ function startCountdown() {
     if (remaining <= 0) {
       clearInterval(countdownInterval);
       $("codeStatus").textContent = "EXPIRED";
-      $("countdownNote").textContent = "This code expired. You can request a fresh code for this same number now.";\n      $("pairCode").textContent = "•••• ••••";\n      $("copyBtn").disabled = true;\n      showMessage("Pairing code expired after 30 seconds. Request a new code for the same number.");
+      $("countdownNote").textContent = "This code expired. You can request a fresh code for this same number now.";
+      $("pairCode").textContent = "•••• ••••";
+      $("copyBtn").disabled = true;
+      showMessage("Pairing code expired after 30 seconds. Request a new code for the same number.");
     }
     remaining--;
   };
@@ -91,7 +94,8 @@ $("pairForm").addEventListener("submit", async (event) => {
     if (!response.ok || !data.code) {
       throw new Error(data.error || data.message || `Pairing API returned HTTP ${response.status}.`);
     }
-    $("copyBtn").disabled = false;\n    $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
+    $("copyBtn").disabled = false;
+    $("pairCode").textContent = String(data.code).replace(/(.{4})/g, "$1 ").trim();
     $("resultLabel").textContent = "YOUR REAL WHATSAPP PAIRING CODE";
     $("codeStatus").textContent = "READY";
     $("resultBox").classList.remove("hidden");
