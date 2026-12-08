@@ -3,7 +3,7 @@ const API_BASE = "https://princess-bot-api-ld2f.onrender.com";
 const $ = (id) => document.getElementById(id);
 
 let countdownInterval = null;
-let remaining = 30;
+let remaining = 90;
 
 function setServerState(online, text) {
   $("serverDot").style.background = online ? "#62e99a" : "#ff6b75";
@@ -44,19 +44,19 @@ function showMessage(text, type = "error") {
 
 function startCountdown() {
   clearInterval(countdownInterval);
-  remaining = 30;
+  remaining = 90;
   const render = () => {
     const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
     const secs = String(remaining % 60).padStart(2, "0");
     $("countdown").textContent = `${mins}:${secs}`;
-    $("countdownBar").style.width = `${Math.max(0, remaining / 30 * 100)}%`;
+    $("countdownBar").style.width = `${Math.max(0, remaining / 90 * 100)}%`;
     if (remaining <= 0) {
       clearInterval(countdownInterval);
       $("codeStatus").textContent = "EXPIRED";
       $("countdownNote").textContent = "This code expired. You can request a fresh code for this same number now.";
       $("pairCode").textContent = "•••• ••••";
       $("copyBtn").disabled = true;
-      showMessage("Pairing code expired after 30 seconds. Request a new code for the same number.");
+      showMessage("Pairing code expired after 90 seconds. Request a new code for the same number.");
     }
     remaining--;
   };
