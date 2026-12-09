@@ -29,5 +29,23 @@ async function loadRequests(){
 }
 login.addEventListener("submit",async e=>{e.preventDefault();adminKey=keyInput.value.trim();try{const data=await adminCall({action:"login"});if(data.role!==role){adminKey="";throw new Error("This key does not belong to this admin page.");}adminBots=data.bots;login.hidden=true;dashboard.hidden=false;document.querySelector("#adminScope").textContent=adminBots.join(" + ").toUpperCase();showMessage("Admin key accepted.");await loadRequests();}catch(err){adminKey="";showMessage(err.message||"Login failed.",true);}});
 document.querySelector("#logout").addEventListener("click",()=>{adminKey="";keyInput.value="";dashboard.hidden=true;login.hidden=false;showMessage("Signed out.");});
-const imageInput=document.querySelector("#adminImage"),uploadButton=document.querySelector("#uploadImage"),imageResult=document.querySelector("#imageResult");
-uploadButton.addEventListener("click",async()=>{const file=imageInput.files?.[0];if(!file){showMessage("Choose an image first.",true);return;}if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){showMessage("Use JPG, PNG, WEBP or GIF.",true);return;}if(file.size>8*1024*1024){showMessage("Image must be 8 MB or smaller.",true);return;}uploadButton.disabled=true;showMessage("Uploading image...");try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file);});const data=await adminCall({action:"upload-image",filename:file.name,mimeType:file.type,fileBase64:base64});imageResult.textContent=data.publicUrl;imageResult.href=data.publicUrl;imageResult.hidden=false;showMessage("Image uploaded successfully.");}catch(e){showMessage(e.message||"Upload failed.",true);}finally{uploadButton.disabled=false;}});
+const imageInput=document.querySelector("#adminImage"),uploadButton=document.querySelector("#uploadImage"),imageResult=document.querySelector("#imageResult"),botSelect=document.querySelector("#backgroundBot");
+if(imageInput&&uploadButton&&imageResult&&botSelect){
+ uploadButton.addEventListener("click",async()=>{
+  const file=imageInput.files?.[0],bot=botSelect.value;
+  if(!file){showMessage("Choose an image first.",true);return;}
+  if(!adminBots.includes(bot)){showMessage("This admin cannot manage that bot's background.",true);return;}
+  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){showMessage("Use JPG, PNG, WEBP or GIF.",true);return;}
+  if(file.size>8*1024*1024){showMessage("Image must be 8 MB or smaller.",true);return;}
+  uploadButton.disabled=true;showMessage("Uploading "+bot.toUpperCase()+" background...");
+  try{
+   const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file);});
+   const data=await adminCall({action:"upload-image",bot,filename:file.name,mimeType:file.type,fileBase64:base64});
+   imageResult.textContent="Open uploaded "+bot.toUpperCase()+" background image";
+   imageResult.href=data.url;imageResult.hidden=false;
+   showMessage(bot.toUpperCase()+" background image uploaded and saved. Refresh the homepage to see it.");
+   imageInput.value="";
+  }catch(e){showMessage(e.message||"Upload failed.",true);}
+  finally{uploadButton.disabled=false;}
+ });
+}
