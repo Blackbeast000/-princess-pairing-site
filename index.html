@@ -1,101 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09060b">
-  <title>Princess Pairing • WhatsApp</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050805">
+<title>Royal Empire • Choose Your Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#9dff38;--orange:#ff8b25;--white:#f4fff3;--muted:#a7b3a4;--glass:rgba(255,255,255,.055);--line:rgba(190,255,155,.17}*{box-sizing:border-box}body{margin:0;background:#050805;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}body:before{content:'';position:fixed;inset:-10%;z-index:-1;background:radial-gradient(ellipse at 18% 12%,#3c761c55,transparent 38%),radial-gradient(ellipse at 85% 24%,#a14a1350,transparent 36%),radial-gradient(ellipse at 50% 100%,#17381c,transparent 50%)}.wrap{width:min(1040px,calc(100% - 28px));margin:auto;padding:20px 0 42px}.nav{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.045);backdrop-filter:blur(20px)}.brand{display:flex;align-items:center;gap:11px;font:800 13px Manrope;letter-spacing:2px}.logo{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--orange));color:#10170b;font-size:22px}.navtag{font-size:10px;color:#b7c9ac;border:1px solid #a9ff3b30;border-radius:20px;padding:9px 12px;letter-spacing:1px}.hero{text-align:center;padding:55px 8px 34px}.kicker{font-size:10px;letter-spacing:3px;color:var(--green);font-weight:700}.hero h1{font:800 clamp(35px,7vw,64px)/1.08 Manrope;letter-spacing:-2px;margin:16px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--green),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:600px;margin:0 auto;color:#b5c1b2;font-size:14px;line-height:1.8}.question{margin:28px auto 0;display:inline-block;padding:12px 18px;border:1px solid #ff8b2540;border-radius:25px;background:#ff8b250b;color:#ffe1c4;font-size:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.bot{position:relative;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#ffffff10,#ffffff03);box-shadow:0 20px 50px #0008,inset 0 1px #ffffff13;backdrop-filter:blur(22px);padding:16px;display:flex;flex-direction:column;justify-content:space-between}.bot:after{content:'';position:absolute;width:150px;height:150px;right:-65px;top:-60px;border-radius:50%;background:var(--glow);filter:blur(45px);opacity:.2}.bot.king{--glow:#388cff;border-color:#408cff44}.bot.queen{--glow:#df57ff;border-color:#d55bff40}.bot.prince{--glow:#198cff;border-color:#168cff40}.bot.princess{--glow:#ff4fa7;border-color:#ff4fa740}.bot-top,.bot-bottom{position:relative;z-index:1}.bot-top{display:flex;justify-content:space-between;align-items:center}.name{font:800 clamp(14px,3vw,21px) Manrope;letter-spacing:.5px}.type{font-size:9px;letter-spacing:1.3px;color:#bdcbb8;margin-top:4px}.premium{font-size:9px;color:var(--orange);border:1px solid #ff8b2540;padding:6px 8px;border-radius:20px}.portrait{position:absolute;inset:20% 13% 17%;display:grid;place-items:center;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#ffffff0c,#00000022);border:1px solid #ffffff0c;color:#64735f;text-align:center;font-size:11px}.portrait img{width:100%;height:100%;object-fit:cover;display:block}.portrait .placeholder{padding:15px;line-height:1.5}.bot-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.tagline{font-size:10px;color:#aeb9aa}.launch{border:1px solid #a9ff3b55;background:#a9ff3b15;color:var(--green);border-radius:12px;padding:10px 13px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}.launch.disabled{color:#9aa596;border-color:#ffffff17;background:#ffffff08}.section{margin-top:28px;padding:25px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.04);backdrop-filter:blur(20px)}.section h2{font:700 22px Manrope;margin:0 0 10px}.section p{color:#b4c0b0;font-size:13px;line-height:1.8;margin:0}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.benefit{padding:15px;border:1px solid #ffffff13;border-radius:16px;background:#ffffff05}.benefit b{display:block;color:var(--green);font-size:12px;margin-bottom:7px}.benefit span{font-size:11px;line-height:1.6;color:#acb8a8}.premium-note{margin-top:17px;padding:14px;border-radius:14px;background:#ff8b2510;border:1px solid #ff8b2530;color:#ffd6b1;font-size:11px;line-height:1.7}.footer{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding:0 5px;color:#71806e;font-size:10px;letter-spacing:1px}.footer strong{color:var(--orange)}@media(max-width:560px){.wrap{padding-top:12px}.nav{padding:10px 12px}.brand{font-size:11px;letter-spacing:1.5px}.navtag{font-size:8px;padding:8px}.hero{padding:40px 4px 25px}.hero h1{letter-spacing:-1.3px}.hero p{font-size:12px}.cards{gap:10px}.bot{padding:10px;border-radius:18px}.portrait{inset:22% 10% 19%;border-radius:14px}.name{font-size:13px}.type{font-size:7px;letter-spacing:.8px}.premium{font-size:7px;padding:5px}.tagline{font-size:8px}.launch{font-size:9px;padding:8px}.section{padding:18px}.section h2{font-size:18px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{padding:13px}.footer{font-size:8px}}@media(prefers-reduced-motion:no-preference){.bot{transition:transform .2s,border-color .2s}.bot:hover{transform:translateY(-3px);border-color:#a9ff3b55}}
+</style>
 </head>
-<body>
-  <div class="ambient ambient-pink"></div>
-  <div class="ambient ambient-purple"></div>
-  <div class="grain"></div>
-
-  <main class="page-shell">
-    <header class="topbar glass">
-      <a class="brand" href="#" aria-label="Princess Pairing home">
-        <span class="brand-mark">♕</span>
-        <span><b>PRINCESS</b><small>PAIRING PORTAL</small></span>
-      </a>
-      <div class="server-pill"><span class="live-dot" id="serverDot"></span><span id="serverLabel">Checking server…</span></div>
-    </header>
-
-    <section class="hero">
-      <div class="hero-tag"><span class="sparkle">✦</span> WHATSAPP LINKING MADE PRETTY</div>
-      <h1>Connect your<br><span>WhatsApp</span> with style.</h1>
-      <p class="hero-copy">A soft-glass pairing experience with a bold pink glow. Enter your WhatsApp number and get your real pairing code.</p>
-    </section>
-
-    <section class="main-grid">
-      <article class="pair-card glass">
-        <div class="card-heading">
-          <div>
-            <div class="eyebrow">SECURE CONNECTION</div>
-            <h2>Pair your device</h2>
-          </div>
-          <div class="shield">♧</div>
-        </div>
-        <div class="steps">
-          <span class="step active">01 <small>Number</small></span>
-          <i></i><span class="step">02 <small>Code</small></span><i></i><span class="step">03 <small>Connected</small></span>
-        </div>
-
-        <form id="pairForm">
-          <label for="phone">WhatsApp phone number</label>
-          <div class="phone-wrap">
-            <span class="phone-icon">＋</span>
-            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="2348012345678" required minlength="8" maxlength="15">
-          </div>
-          <p class="input-hint">Use country code, without +, spaces or dashes.</p>
-          <button class="primary-btn" id="pairBtn" type="submit"><span>Get pairing code</span><b>↗</b></button>
-        </form>
-
-        <div class="result-box hidden" id="resultBox" aria-live="polite">
-          <div class="result-top"><span class="result-label" id="resultLabel">YOUR PAIRING CODE</span><span class="code-status" id="codeStatus">READY</span></div>
-          <div class="code-display" id="pairCode">•••• ••••</div>
-          <button class="copy-btn" id="copyBtn" type="button">Copy code <span>▣</span></button>
-          <p class="countdown-note" id="countdownNote">Open WhatsApp Linked Devices and enter this code promptly.</p>
-          <div class="countdown-track"><div id="countdownBar"></div></div>
-          <div class="countdown-row"><span>Keep this page open</span><b id="countdown">01:30</b></div>
-        </div>
-
-        <div class="message hidden" id="message"></div>
-        <div class="success-panel hidden" id="successPanel">
-          <span class="success-check">✓</span><div><b>Connection successful</b><small>WhatsApp session is linked to the bot.</small></div>
-        </div>
-        <div class="security-note"><span>✧</span> Never share your pairing code with anyone else.</div>
-      </article>
-
-      <aside class="side-stack">
-        <div class="status-card glass">
-          <div class="eyebrow">LIVE SERVER STATUS</div>
-          <div class="status-main"><span class="big-live-dot" id="bigStatusDot"></span><strong id="serverStatus">Checking…</strong></div>
-          <p id="serverDescription">Checking the live Render service.</p>
-          <div class="status-divider"></div>
-          <div class="stat-row"><span>WhatsApp session</span><b id="sessionStatus">Checking</b></div>
-          <div class="stat-row"><span>Connected accounts</span><b class="pink-number" id="connectedCount">—</b></div>
-          <div class="stat-row"><span>Bot name</span><b id="botName">Princess Bot</b></div>
-          <div class="refresh-note"><span>●</span> Live status refreshes automatically</div>
-        </div>
-
-        <div class="guide-card glass">
-          <div class="eyebrow">HOW TO CONNECT</div>
-          <h3>Three little steps</h3>
-          <ol>
-            <li><span>1</span> Enter your WhatsApp number above.</li>
-            <li><span>2</span> Copy the pairing code when it appears.</li>
-            <li><span>3</span> WhatsApp → Linked Devices → Link with phone number, then enter the code.</li>
-          </ol>
-          <div class="guide-footer">Made with <span>♥</span> for Princess Bot</div>
-        </div>
-      </aside>
-    </section>
-    <footer><span>PRINCESS PAIRING</span><span>Soft glass. Strong connection. <b>♥</b></span></footer>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<body><main class="wrap">
+<header class="nav"><div class="brand"><span class="logo">♛</span><span>ROYAL EMPIRE</span></div><span class="navtag">BOT LAUNCHER · ONLINE</span></header>
+<section class="hero"><div class="kicker">WELCOME TO THE ROYAL EMPIRE</div><h1>Choose your <em>Royal Bot</em></h1><p>One empire. Four personalities. Pick the bot that matches your style, connect when its portal is ready, and explore the features built for your WhatsApp experience.</p><div class="question">Are you worthy to be part of the Royal Empire?</div></section>
+<section class="cards" aria-label="Choose a bot">
+<article class="bot king"><div class="bot-top"><div><div class="name">KING BOT</div><div class="type">SUPREME · PREMIUM</div></div><span class="premium">SUBSCRIPTION</span></div><div class="portrait"><img src="king-image.jpg" alt="King Bot artwork" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Replace this with your<br><b>King Bot image</b><br><small>king-image.jpg</small></div>'"></div><div class="bot-bottom"><span class="tagline">The supreme command</span><span class="launch disabled">Coming soon</span></div></article>
+<article class="bot queen"><div class="bot-top"><div><div class="name">QUEEN BOT</div><div class="type">SUPREME · PREMIUM</div></div><span class="premium">SUBSCRIPTION</span></div><div class="portrait"><img src="queen-image.jpg" alt="Queen Bot artwork" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Replace this with your<br><b>Queen Bot image</b><br><small>queen-image.jpg</small></div>'"></div><div class="bot-bottom"><span class="tagline">Elegance with authority</span><span class="launch disabled">Coming soon</span></div></article>
+<article class="bot prince"><div class="bot-top"><div><div class="name">PRINCE BOT</div><div class="type">ROYAL · BOT</div></div><span class="premium">ROYAL ACCESS</span></div><div class="portrait"><img src="prince-image.jpg" alt="Prince Bot artwork" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Replace this with your<br><b>Prince Bot image</b><br><small>prince-image.jpg</small></div>'"></div><div class="bot-bottom"><span class="tagline">Your royal companion</span><span class="launch disabled">Coming soon</span></div></article>
+<article class="bot princess"><div class="bot-top"><div><div class="name">PRINCESS BOT</div><div class="type">ROYAL · BOT</div></div><span class="premium">PAIRING LIVE</span></div><div class="portrait"><img src="princess-image.jpg" alt="Princess Bot artwork" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Replace this with your<br><b>Princess Bot image</b><br><small>princess-image.jpg</small></div>'"></div><div class="bot-bottom"><span class="tagline">Soft style, smart commands</span><a class="launch" href="princess.html">Open portal ↗</a></div></article>
+</section>
+<section class="section"><h2>Royal premium privileges</h2><p>King Bot and Queen Bot are planned as subscription-only premium experiences, with expanded customization and advanced bot tools. Premium features will be activated only after an admin reviews and approves your payment request.</p><div class="benefits"><div class="benefit"><b>Custom commands</b><span>Personalize command names and bot responses.</span></div><div class="benefit"><b>Group tools</b><span>More management, moderation and protection options.</span></div><div class="benefit"><b>Premium upgrades</b><span>Access additional features as the premium bots evolve.</span></div></div><div class="premium-note">Subscription checkout and admin payment approval are not active on this landing page yet. We will connect the secure payment and approval system when the premium bot backends are ready. Never send payment to details displayed on an unofficial page.</div></section>
+<footer class="footer"><span>ROYAL EMPIRE</span><span>Four bots. One <strong>Empire.</strong></span></footer>
+</main></body></html>
