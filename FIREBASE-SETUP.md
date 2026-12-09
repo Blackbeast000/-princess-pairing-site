@@ -2,23 +2,48 @@
 
 Firebase project: royal-empire-premium
 
-## Client files
-- firebase-config.js: public web SDK config
-- checkout.js: Email/Password Auth + paymentRequests submission
-- king-payment.html / queen-payment.html: payment checkout pages
+## Website files
+- firebase-config.js: public Firebase web config
+- checkout.js and King/Queen payment pages: customer Email/Password login and payment request creation
+- admin-one.html: Admin One (King + Prince)
+- admin-two.html: Admin Two (Queen + Princess)
+- admin-dashboard.js: Firebase login, secure role claim, payment request list and approve/reject UI
+- firestore.rules: customer/admin read permissions; client writes to payment status and premium access are blocked
 
-## Payment workflow
-A signed-in customer submits a payment request with status pending. Firestore rules allow a customer to create/read only their own request. Admin One can review King requests; Admin Two can review Queen requests. Admins need custom claims adminRole="one" or adminRole="two" assigned by a trusted Firebase Admin SDK process. Do not put admin keys/passwords or service-account credentials in public HTML/JS.
+## Set up admin Firebase accounts
+1. In Firebase Console → Authentication → Users, create two admin accounts using email/password. Keep their emails/passwords private.
+2. Deploy the Cloud Functions in the `functions/` folder from the repository using Firebase CLI.
+3. Set the admin keys as server secrets (run from your local project folder):
+   ```bash
+   firebase functions:secrets:set ADMIN_ONE_KEY
+   firebase functions:secrets:set ADMIN_TWO_KEY
+   ```
+   Enter `Prince3333` for ADMIN_ONE_KEY and `Queen3333` for ADMIN_TWO_KEY when prompted. Do not place either key in website source files.
+4. Deploy functions:
+   ```bash
+   cd functions
+   npm install
+   cd ..
+   firebase deploy --only functions
+   ```
+   Make sure Firebase CLI is logged in and the project selected is `royal-empire-premium` (`firebase use royal-empire-premium`).
+5. Deploy Firestore rules from the repository or paste `firestore.rules` into Firebase Console → Firestore Database → Rules → Publish.
 
-## Deploy Firestore rules
-Copy firestore.rules into Firebase Console → Firestore Database → Rules, then Publish.
+## Admin login
+- Admin One dashboard: https://blackbeast000.github.io/-princess-pairing-site/admin-one.html
+- Admin Two dashboard: https://blackbeast000.github.io/-princess-pairing-site/admin-two.html
+Each admin signs in using their Firebase email/password plus their assigned admin key. On successful key validation, the trusted callable function sets the Firebase custom claim. Refreshing the ID token enables the admin-only dashboard permissions.
 
-## Required before live admin approval
-1. Create Admin One and Admin Two Firebase accounts (email/password).
-2. Assign their adminRole claims securely with Firebase Admin SDK from a trusted server/Cloud Function.
-3. Build/enable dashboards to list requests and update approved/rejected status, and write premiumAccess records.
-4. Add a trusted approval function that writes premiumAccess/{uid} with King/Queen entitlement only after admin review. Never trust a client-side status or user-supplied claim.
-5. For Supabase image uploads, configure a private bucket and a server/Edge Function that verifies Firebase admin claims before using Supabase service-role key. Never expose service-role key in the website.
+## Access restrictions
+- Admin One can list and review King payment requests only.
+- Admin Two can list and review Queen payment requests only.
+- Payment approvals/rejections go through the callable function, which validates the role and matching product server-side.
+- An approved payment writes a premiumAccess record for that customer/product.
+- Admin keys are checked by Cloud Functions secrets; they are not stored in public HTML/JS.
+- The dashboard currently handles payment review. Bot image upload, account-number editing, and full Prince/Princess controls are not yet built.
 
-## Note
-The 3-minute timer is a browser-side session window, not proof of payment. The payment request remains pending until an admin verifies the transfer.
+## Payment workflow notes
+The browser countdown is 3 minutes (03:00), not proof of payment. Admins must verify transfer details before approving. Approval creates a premium entitlement; it does not itself verify bank transfers automatically.
+
+## Supabase image uploads
+For Admin One image uploads, use a private bucket and an authenticated backend/Edge Function that validates Firebase admin claims before using a Supabase service-role key. Never expose the service-role key in the website.
