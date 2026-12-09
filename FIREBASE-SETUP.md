@@ -21,4 +21,4 @@ Copy firestore.rules into Firebase Console → Firestore Database → Rules, the
 5. For Supabase image uploads, configure a private bucket and a server/Edge Function that verifies Firebase admin claims before using Supabase service-role key. Never expose service-role key in the website.
 
 ## Note
-The 33-minute timer is a browser-side session window, not proof of payment. The payment request remains pending until an admin verifies the transfer.
+The 3-minute timer is a browser-side session window, not proof of payment. The payment request remains pending until an admin verifies the transfer.
