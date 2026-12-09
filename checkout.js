@@ -16,11 +16,11 @@ const authMode = document.querySelector("#authMode");
 const authBtn = document.querySelector("#authBtn");
 const submitBtn = document.querySelector("#submitPayment");
 const timer = document.querySelector("#timer");
-let remaining = 33 * 60;
+let remaining = 3 * 60;
 let expired = false;
 const start = Date.now();
 const tick = () => {
-  remaining = Math.max(0, 33*60 - Math.floor((Date.now()-start)/1000));
+  remaining = Math.max(0, 3*60 - Math.floor((Date.now()-start)/1000));
   timer.textContent = remaining ? String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0") : "SESSION EXPIRED";
   if (!remaining) { expired=true; submitBtn.disabled=true; status.textContent="Payment submission window expired. Start a new payment session."; }
 };
@@ -41,7 +41,7 @@ form.addEventListener("submit",async e=>{
   e.preventDefault();
   const user=auth.currentUser;
   if(!user){status.textContent="Create an account or sign in first.";return;}
-  if(expired){status.textContent="The 33-minute submission window expired. Reload to start a new session.";return;}
+  if(expired){status.textContent="The 3-minute submission window expired. Reload to start a new session.";return;}
   const reference=document.querySelector("#reference").value.trim();
   const payer=document.querySelector("#payer").value.trim();
   const whatsapp=document.querySelector("#whatsapp").value.trim();
