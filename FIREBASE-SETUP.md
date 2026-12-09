@@ -1,49 +1,33 @@
-# Royal Empire Firebase setup
+# Royal Empire — Supabase backend setup
 
-Firebase project: royal-empire-premium
+Website: https://blackbeast000.github.io/-princess-pairing-site/
+Supabase project: Royal-Empire-Assets (hqouhymdzknjgjofftut)
 
-## Website files
-- firebase-config.js: public Firebase web config
-- checkout.js and King/Queen payment pages: customer Email/Password login and payment request creation
-- admin-one.html: Admin One (King + Prince)
-- admin-two.html: Admin Two (Queen + Princess)
-- admin-dashboard.js: Firebase login, secure role claim, payment request list and approve/reject UI
-- firestore.rules: customer/admin read permissions; client writes to payment status and premium access are blocked
+## Website migration
+- `supabase-config.js` contains the public Supabase URL and publishable browser key (safe to expose with RLS).
+- `checkout.js` uses Supabase Auth email/password and inserts payment requests into `public.payment_requests`.
+- Checkout reads bot-specific OPay details and pricing from `public.bot_settings`.
+- `admin-dashboard.js` uses Supabase Auth, checks the signed-in user's `public.admin_users` role, lists its permitted bot payment requests, and reviews through the `review_payment_request` Postgres RPC.
+- Firebase is no longer imported by checkout or admin dashboard. The old Firebase config/functions files may remain in the repository for reference but are unused by these pages.
 
-## Set up admin Firebase accounts
-1. In Firebase Console → Authentication → Users, create two admin accounts using email/password. Keep their emails/passwords private.
-2. Deploy the Cloud Functions in the `functions/` folder from the repository using Firebase CLI.
-3. Set the admin keys as server secrets (run from your local project folder):
-   ```bash
-   firebase functions:secrets:set ADMIN_ONE_KEY
-   firebase functions:secrets:set ADMIN_TWO_KEY
+## Admin accounts
+1. In Supabase Dashboard → Authentication → Users, create the two admin users with email/password.
+2. In SQL Editor, assign roles to their Auth UUIDs (replace both sample UUIDs with the real IDs):
+   ```sql
+   insert into public.admin_users(user_id, admin_role)
+   values ('ADMIN_ONE_AUTH_UUID', 'one'), ('ADMIN_TWO_AUTH_UUID', 'two')
+   on conflict (user_id) do update set admin_role = excluded.admin_role;
    ```
-   Enter `Prince3333` for ADMIN_ONE_KEY and `Queen3333` for ADMIN_TWO_KEY when prompted. Do not place either key in website source files.
-4. Deploy functions:
-   ```bash
-   cd functions
-   npm install
-   cd ..
-   firebase deploy --only functions
-   ```
-   Make sure Firebase CLI is logged in and the project selected is `royal-empire-premium` (`firebase use royal-empire-premium`).
-5. Deploy Firestore rules from the repository or paste `firestore.rules` into Firebase Console → Firestore Database → Rules → Publish.
+3. Admin One can manage/review King + Prince. Admin Two can manage/review Queen + Princess. The database RPC checks the role server-side; do not add admin passwords or keys to public website files.
 
-## Admin login
-- Admin One dashboard: https://blackbeast000.github.io/-princess-pairing-site/admin-one.html
-- Admin Two dashboard: https://blackbeast000.github.io/-princess-pairing-site/admin-two.html
-Each admin signs in using their Firebase email/password plus their assigned admin key. On successful key validation, the trusted callable function sets the Firebase custom claim. Refreshing the ID token enables the admin-only dashboard permissions.
+## Security notes
+- Keep RLS enabled. The browser only uses the Supabase publishable key, never a service-role or secret key.
+- Payment requests are created by authenticated users and RLS restricts insert/view to their own user ID.
+- Admin review must only occur through the `review_payment_request` RPC, which checks admin role and allowed bot.
+- The 3-minute countdown is a front-end submission timer, not proof or automatic verification of bank transfer.
+- Email confirmation may be enabled in Supabase Auth; users must confirm email and sign in before submitting.
 
-## Access restrictions
-- Admin One can list and review King payment requests only.
-- Admin Two can list and review Queen payment requests only.
-- Payment approvals/rejections go through the callable function, which validates the role and matching product server-side.
-- An approved payment writes a premiumAccess record for that customer/product.
-- Admin keys are checked by Cloud Functions secrets; they are not stored in public HTML/JS.
-- The dashboard currently handles payment review. Bot image upload, account-number editing, and full Prince/Princess controls are not yet built.
-
-## Payment workflow notes
-The browser countdown is 3 minutes (03:00), not proof of payment. Admins must verify transfer details before approving. Approval creates a premium entitlement; it does not itself verify bank transfers automatically.
-
-## Supabase image uploads
-For Admin One image uploads, use a private bucket and an authenticated backend/Edge Function that validates Firebase admin claims before using a Supabase service-role key. Never expose the service-role key in the website.
+## Current account settings
+King: OPay / Oluwaseyi / 8121146193 / ₦3,000
+Queen: OPay / Aduke Abdulsalam / 9165386625 / ₦3,000
+Prince and Princess currently have ₦3,000 pricing but no payment account configured in `bot_settings`.
