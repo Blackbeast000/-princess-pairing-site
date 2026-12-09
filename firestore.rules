@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function adminOne() { return signedIn() && request.auth.token.adminRole == "one"; }
+    function adminTwo() { return signedIn() && request.auth.token.adminRole == "two"; }
+    function admin() { return adminOne() || adminTwo(); }
+
+    match /paymentRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == "pending"
+        && request.resource.data.amount == 3000
+        && request.resource.data.currency == "NGN"
+        && request.resource.data.product in ["king", "queen"]
+        && request.resource.data.keys().hasOnly([
+          "uid","email","product","amount","currency","paymentProvider",
+          "accountNumber","accountName","transactionReference","payerName",
+          "whatsapp","status","submittedAt","sessionStartedAt"
+        ]);
+      allow read: if signedIn() && resource.data.uid == request.auth.uid
+        || (adminOne() && resource.data.product == "king")
+        || (adminTwo() && resource.data.product == "queen");
+      allow update: if (adminOne() && resource.data.product == "king"
+        && request.resource.data.status in ["approved","rejected"])
+        || (adminTwo() && resource.data.product == "queen"
+        && request.resource.data.status in ["approved","rejected"]);
+      allow delete: if false;
+    }
+
+    match /premiumAccess/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId || admin();
+      allow write: if admin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow read: if true;
+      allow write: if adminOne() || adminTwo();
+    }
+  }
+}
