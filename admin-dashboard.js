@@ -10,7 +10,7 @@ function showMessage(text,bad=false){message.textContent=text;message.style.colo
 function renderRequest(row){
  const card=document.createElement("article");card.className="request";
  const heading=document.createElement("h3");heading.textContent=row.bot.toUpperCase()+" • "+row.status.toUpperCase();
- const details=document.createElement("p");details.textContent="Payer: "+(row.payer_name||"—")+" | Ref: "+(row.payment_reference||"—")+" | Amount: ₦"+row.amount_ngn+" | User: "+row.user_id;
+ const details=document.createElement("p");details.textContent="Payer: "+(row.payer_name||"—")+" | Ref: "+(row.payment_reference||"—")+" | Amount: ₦"+row.amount_ngn+" | WhatsApp: "+(row.whatsapp_number||"—")+" | User: "+row.user_id;
  card.append(heading,details);
  if(row.status==="pending")for(const decision of ["approved","rejected"]){
   const button=document.createElement("button");button.textContent=decision==="approved"?"Approve payment":"Reject payment";button.className=decision==="approved"?"approve":"reject";
