@@ -1,27 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050805"><title>Royal Empire | Select Your Bot</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="empire.css"></head>
 <body><main class="shell"><header class="topbar"><div class="brand"><span class="brand-icon">♛</span><span>ROYAL EMPIRE</span></div><span class="status">CHOOSE YOUR ROYAL BOT</span></header><section class="page-title"><div class="eyebrow">YOUR NEXT ROYAL DESTINATION</div><h1>Choose your <span>Bot</span></h1><p>Tap a royal card to enter its own unique portal. Each bot will have its own design, personality and pairing experience.</p></section><section class="bot-grid">
-<a class="bot-card king" href="king-payment.html"><div class="bot-heading"><div><div class="bot-name">KING BOT</div><div class="bot-sub">ROYAL BLUE · GOLD GLASS</div></div><span class="label">PREMIUM</span></div><div class="art"><img data-bot-image="king" src="king-image.jpg" alt="King Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>King Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Blue glass · golden authority</span><span class="open">Enter ↗</span></div></a>
-<a class="bot-card queen" href="queen-payment.html"><div class="bot-heading"><div><div class="bot-name">QUEEN BOT</div><div class="bot-sub">SUPREME · PREMIUM</div></div><span class="label">PREMIUM</span></div><div class="art"><img data-bot-image="queen" src="queen-image.jpg" alt="Queen Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Queen Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Pink glow · queenly elegance</span><span class="open">Enter ↗</span></div></a>
-<a class="bot-card prince" href="prince.html"><div class="bot-heading"><div><div class="bot-name">PRINCE BOT</div><div class="bot-sub">ROYAL · BOT</div></div><span class="label">ROYAL</span></div><div class="art"><img data-bot-image="prince" src="prince-image.jpg" alt="Prince Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Prince Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Your royal companion</span><span class="open">Enter ↗</span></div></a>
-<a class="bot-card princess" href="princess.html"><div class="bot-heading"><div><div class="bot-name">PRINCESS BOT</div><div class="bot-sub">ROYAL · BOT</div></div><span class="label">PAIRING LIVE</span></div><div class="art"><img data-bot-image="princess" src="princess-image.jpg" alt="Princess Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Princess Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Soft style, smart commands</span><span class="open">Open portal ↗</span></div></a></section><a class="back" href="index.html">← Back to Royal Empire welcome</a><footer class="footer"><span>ROYAL EMPIRE</span><span>BLACK · GREEN · ORANGE</span></footer></main>
-<script type="module">
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
-try {
- const controller = new AbortController();
- const imageTimeout = setTimeout(() => controller.abort(), 2200);
- const response = await fetch(SUPABASE_URL + "/functions/v1/royal-admin-key", {
-  method:"POST",
-  headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
-  body:JSON.stringify({action:"get-backgrounds"}), signal:controller.signal
- });
- clearTimeout(imageTimeout);
- if (response.ok) {
-  const data = await response.json();
-  for (const item of (data.backgrounds || [])) {
-   const image = document.querySelector('[data-bot-image="'+item.bot+'"]');
-   if (image && item.image_url) image.src = item.image_url;
-  }
- }
-} catch (error) { console.warn("Could not load custom bot backgrounds.", error); }
-</script></body></html>
+<a class="bot-card king" href="king-payment.html"><div class="bot-heading"><div><div class="bot-name">KING BOT</div><div class="bot-sub">ROYAL BLUE · GOLD GLASS</div></div><span class="label">PREMIUM</span></div><div class="art"><img data-bot-image="king" src="king-bg.jpg" alt="King Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>King Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Blue glass · golden authority</span><span class="open">Enter ↗</span></div></a>
+<a class="bot-card queen" href="queen-payment.html"><div class="bot-heading"><div><div class="bot-name">QUEEN BOT</div><div class="bot-sub">SUPREME · PREMIUM</div></div><span class="label">PREMIUM</span></div><div class="art"><img data-bot-image="queen" src="queen-bg.jpg" alt="Queen Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Queen Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Pink glow · queenly elegance</span><span class="open">Enter ↗</span></div></a>
+<a class="bot-card prince" href="prince.html"><div class="bot-heading"><div><div class="bot-name">PRINCE BOT</div><div class="bot-sub">ROYAL · BOT</div></div><span class="label">ROYAL</span></div><div class="art"><img data-bot-image="prince" src="prince-bg.jpg" alt="Prince Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Prince Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Your royal companion</span><span class="open">Enter ↗</span></div></a>
+<a class="bot-card princess" href="princess.html"><div class="bot-heading"><div><div class="bot-name">PRINCESS BOT</div><div class="bot-sub">ROYAL · BOT</div></div><span class="label">PAIRING LIVE</span></div><div class="art"><img data-bot-image="princess" src="princess-bg.jpg" alt="Princess Bot" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;hint&quot;>Princess Bot artwork</div>'"></div><div class="bot-bottom"><span class="tagline">Soft style, smart commands</span><span class="open">Open portal ↗</span></div></a></section><a class="back" href="index.html">← Back to Royal Empire welcome</a><footer class="footer"><span>ROYAL EMPIRE</span><span>BLACK · GREEN · ORANGE</span></footer></main>
+</body></html>
