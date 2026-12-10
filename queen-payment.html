@@ -16,3 +16,13 @@ document.querySelector("#copyAccount").addEventListener("click",async()=>{try{aw
 document.querySelector("#closeModal").addEventListener("click",()=>{modal.classList.remove("open");clearInterval(timerId);});
 loadSettings();
 </script></body></html>
+<style>
+/* Payment modal keeps its actions in a full-width vertical stack */
+.modal{overflow-y:auto;align-items:flex-start;padding:18px 14px}
+.glassbox{margin:auto;max-height:none;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:min(100%,460px)}
+.glassbox #transferred,.glassbox .close{display:block;position:relative;float:none;flex:0 0 auto;width:100%;clear:both;margin:14px 0 0}
+.glassbox #transferred{order:1}.glassbox .close{order:2}.glassbox #paymentMessage{order:3}
+.glassbox #reference{display:block;width:100%;box-sizing:border-box}
+.bank #copyAccount{display:block;width:100%;box-sizing:border-box;margin-top:14px}
+@media(max-height:720px){.modal{align-items:flex-start}.glassbox{padding:19px}.glassbox h2{font-size:21px}.bank{margin:10px 0;padding:12px}.timer{margin:9px}}
+</style>
