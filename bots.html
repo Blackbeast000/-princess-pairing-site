@@ -8,11 +8,14 @@
 <script type="module">
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 try {
+ const controller = new AbortController();
+ const imageTimeout = setTimeout(() => controller.abort(), 2200);
  const response = await fetch(SUPABASE_URL + "/functions/v1/royal-admin-key", {
   method:"POST",
   headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
-  body:JSON.stringify({action:"get-backgrounds"})
+  body:JSON.stringify({action:"get-backgrounds"}), signal:controller.signal
  });
+ clearTimeout(imageTimeout);
  if (response.ok) {
   const data = await response.json();
   for (const item of (data.backgrounds || [])) {
